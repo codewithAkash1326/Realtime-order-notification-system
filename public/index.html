@@ -1,0 +1,59 @@
+<!doctype html>
+
+<html>
+  <head>
+    <title>Realtime Orders</title>
+
+    <script src="/socket.io/socket.io.js"></script>
+  </head>
+
+  <body>
+    <h2>Realtime Orders</h2>
+
+    <div id="orders"></div>
+
+    <script>
+      const socket = io();
+
+      socket.on("connect", () => {
+        console.log("Connected");
+      });
+
+      socket.on(
+        "orderUpdated",
+
+        (data) => {
+          const div = document.getElementById("orders");
+
+          div.innerHTML += `
+
+<p>
+
+<b>${data.operation}</b>
+
+<br>
+
+ID : ${data.data.id}
+
+<br>
+
+Customer : ${data.data.customer_name}
+
+<br>
+
+Product : ${data.data.product_name}
+
+<br>
+
+Status : ${data.data.status}
+
+<hr>
+
+</p>
+
+`;
+        },
+      );
+    </script>
+  </body>
+</html>
